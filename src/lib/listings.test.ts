@@ -8,6 +8,8 @@ import {
   countryOptions,
   filterListings,
   hasActiveFilter,
+  markersForGlobe,
+  SEARCH_MARKER_CAP,
 } from './listings'
 import { FAKE_UNIVERSITIES } from '../test/fixtures/FAKE_universities.fixture'
 
@@ -96,6 +98,62 @@ describe('options', () => {
 
   it('counts per country', () => {
     expect(countByCountry(listings).get('IT')).toBe(3)
+  })
+})
+
+describe('markersForGlobe', () => {
+  const base = { country: null, city: null, query: '' }
+
+  it('draws one dot per country, preferring a hand-checked record', () => {
+    const dots = markersForGlobe(listings, base)
+    expect(dots.filter((dot) => dot.countryCode === 'DE')).toEqual([
+      listings.find((listing) => listing.id === 'fake-exact'),
+    ])
+    expect(dots.filter((dot) => dot.countryCode === 'IT')).toHaveLength(1)
+    expect(new Set(dots.map((dot) => dot.countryCode)).size).toBe(dots.length)
+  })
+
+  it('draws every placed university once a country is open', () => {
+    expect(markersForGlobe(listings, { ...base, country: 'IT' }).map((dot) => dot.id).sort()).toEqual([
+      'a',
+      'b',
+      'c',
+    ])
+    expect(markersForGlobe(listings, { ...base, country: 'DE' }).some((dot) => dot.id === 'e')).toBe(false)
+  })
+
+  it('keeps a city filter and the continent scope', () => {
+    expect(
+      markersForGlobe(listings, { ...base, country: 'IT', city: 'Milan' }).map((dot) => dot.id).sort(),
+    ).toEqual(['a', 'b'])
+    const france = markersForGlobe(listings, { ...base, codes: new Set(['FR']) })
+    expect(france.every((dot) => dot.countryCode === 'FR')).toBe(true)
+    expect(france).toHaveLength(1)
+  })
+
+  it('caps search dots while a country is closed', () => {
+    const many = Array.from({ length: SEARCH_MARKER_CAP + 25 }, (_, index) =>
+      entry(`s${index}`, `Searchable ${index}`, 'IT', 'Rome', 41.9, 12.5),
+    )
+    const hits = markersForGlobe(buildListings([], many), { ...base, query: 'searchable' })
+    expect(hits).toHaveLength(SEARCH_MARKER_CAP)
+    expect(markersForGlobe(buildListings([], many), { ...base, country: 'IT', query: 'searchable' })).toHaveLength(
+      SEARCH_MARKER_CAP + 25,
+    )
+  })
+
+  it('keeps a chosen university on the map when the search cap would drop it', () => {
+    const many = buildListings(
+      [],
+      Array.from({ length: SEARCH_MARKER_CAP + 5 }, (_, index) =>
+        entry(`s${index}`, `Searchable ${index}`, 'IT', 'Rome', 41.9, 12.5),
+      ),
+    )
+    const filter = { ...base, query: 'searchable' }
+    const capped = markersForGlobe(many, filter)
+    const missing = many.find((listing) => !capped.some((dot) => dot.id === listing.id))
+    expect(missing).toBeTruthy()
+    expect(markersForGlobe(many, filter, missing?.id).some((dot) => dot.id === missing?.id)).toBe(true)
   })
 })
 

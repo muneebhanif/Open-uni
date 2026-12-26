@@ -11,13 +11,11 @@ import {
 
 /**
  * All university markers in one draw call. Markers keep a constant size on screen,
- * like map pins, and are picked by screen distance instead of ray casting, so hover
- * stays smooth with tens of thousands of markers.
+ * like map pins, and are picked by screen distance instead of ray casting.
  *
- * When results are shown close up, markers that would sit on top of each other are
- * nudged apart on screen (spiral slots around their real position), the way map apps
- * fan out crowded pins. Every university stays visible and clickable, and the layout
- * is deterministic so dots never jump around between frames.
+ * The globe does not fan dots apart on screen. That shift runs every frame and
+ * slides a campus into the next country. Crowded campuses are placed a few
+ * kilometres apart on the ground, and only inside their own country.
  */
 
 const vertexShader = /* glsl */ `
@@ -158,6 +156,7 @@ export class MarkerLayer {
    * Spreads visible markers that would overlap on screen, keeping every marker at least
    * `minDist` CSS pixels from its neighbours. Markers are moved in the camera plane so
    * they stay at the same depth; with `enabled` false all markers return to real positions.
+   * Do not call this for country dots: the shift is in screen space and crosses borders.
    * `blockers` are screen boxes (city names on the land) that keep a free `blockPad` margin
    * around them, so dots orbit a city name instead of covering it.
    * Returns true when any rendered position changed.
@@ -404,22 +403,6 @@ export class MarkerLayer {
       }
     }
     return best
-  }
-
-  /** TEMP DEBUG: on-screen markers that are currently pickable. */
-  debugScreen(camera: PerspectiveCamera, width: number, height: number) {
-    const out: { i: number; x: number; y: number }[] = []
-    for (let i = 0; i < this.world.length; i++) {
-      if (this.alphas[i] < 0.5) continue
-      const p = this.world[i]
-      this.projected.copy(p).project(camera)
-      const x = ((this.projected.x + 1) / 2) * width
-      const y = ((1 - this.projected.y) / 2) * height
-      if (this.projected.z > 1 || x < 0 || x > width || y < 0 || y > height) continue
-      if (this.screenOf(i, camera, width, height, 100) === null) continue
-      out.push({ i, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 })
-    }
-    return out
   }
 
   /** Screen position of a marker, or null when it is behind the globe. */

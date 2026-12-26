@@ -3,8 +3,18 @@ import type { ContinentFilter, CountryMeta } from './types'
 
 export const COUNTRIES: readonly CountryMeta[] = countryMetaJson as CountryMeta[]
 
-const byId = new Map(COUNTRIES.map((c) => [c.id, c]))
-const byCode = new Map(COUNTRIES.filter((c) => c.code).map((c) => [c.code as string, c]))
+/** Natural Earth splits a few countries into several shapes that share one ISO code. */
+function keepLarger(current: CountryMeta | undefined, next: CountryMeta): CountryMeta {
+  if (!current || next.areaKm2Approx > current.areaKm2Approx) return next
+  return current
+}
+
+const byId = new Map<string, CountryMeta>()
+const byCode = new Map<string, CountryMeta>()
+for (const country of COUNTRIES) {
+  byId.set(country.id, keepLarger(byId.get(country.id), country))
+  if (country.code) byCode.set(country.code, keepLarger(byCode.get(country.code), country))
+}
 
 export const countryById = (id: string) => byId.get(id)
 export const countryByCode = (code: string) => byCode.get(code)

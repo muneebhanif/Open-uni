@@ -43,9 +43,10 @@ rebuilt with `node scripts/build-countries.mjs <ne_50m_admin_0_countries.geojson
 Countries are matched by `ISO_A2_EH`, because `ISO_A2` is `-99` for France, Norway and others.
 
 How browsing works (`src/lib/listings.ts`): the hand-checked records and the directory are merged
-into one list. Picking a country, a city or typing a name (two letters or more) filters it, and the
-same result drives the globe (countries with results are raised and marigold, pins show the
-universities) and the list.
+into one list. The map opens on Europe. Picking a country, a city or typing a name (two letters or
+more) filters the list. Until a country is open the globe draws one dot per country, so the land
+stays easy to tap. Opening a country draws all of its universities and keeps each dot inside that
+country. Countries with results are raised and marigold.
 
 ### The all-universities directory
 
@@ -125,8 +126,11 @@ and re-run the script; the directory entry is dropped automatically.
   names only appear in a separate heading-font card with a "University" badge, so the two
   never look alike. Labels are placed by priority so they never overlap, and they stay out of
   the glass panels.
-- **Fast markers:** all university markers are drawn in one WebGL draw call and picked by
-  screen distance, not ray casting, so hover stays smooth with 15,000 markers. Region
+- **Fast markers:** the continent view draws one dot per country, in a single WebGL draw
+  call, and those dots do not take the click, so a country can be tapped through them.
+  Opening a country draws that country's universities, still in one draw call, picked by
+  screen distance. A dot that would fall in another country is left off the map, and
+  crowded campuses are separated by a few kilometres that cannot cross the border. Region
   boundaries are also a single draw call.
 - **Idle rendering:** the globe stops rendering when nothing moves. It wakes on interaction and
   always finishes camera flights first. Pixel ratio is capped at 2.

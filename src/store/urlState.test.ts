@@ -8,12 +8,32 @@ describe('url state', () => {
   })
 
   it('writes nothing for the defaults', () => {
-    expect(writeUrlState({ continent: 'All', country: null, city: null, query: '' })).toBe('')
+    expect(writeUrlState({ continent: 'Europe', country: null, city: null, query: '' })).toBe('')
+  })
+
+  it('opens on Europe, and keeps All only when it is asked for', () => {
+    expect(readUrlState('')).toEqual({ continent: 'Europe', country: null, city: null, query: '' })
+    expect(writeUrlState({ continent: 'All', country: null, city: null, query: '' })).toBe('?continent=All')
+    expect(readUrlState('?continent=All')).toEqual({
+      continent: 'All',
+      country: null,
+      city: null,
+      query: '',
+    })
+  })
+
+  it('infers the continent from a shared country link', () => {
+    expect(readUrlState('?country=US')).toEqual({
+      continent: 'North America',
+      country: 'US',
+      city: null,
+      query: '',
+    })
   })
 
   it('ignores bad values and a city without a country', () => {
     expect(readUrlState('?continent=Mars&country=ITALY&city=Milan')).toEqual({
-      continent: 'All',
+      continent: 'Europe',
       country: null,
       city: null,
       query: '',

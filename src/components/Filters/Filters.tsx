@@ -29,8 +29,8 @@ export function Filters({ countries, cities, selectedCode }: FiltersProps) {
       <div className={styles.intro}>
         <h1 className={styles.title}>Explore universities</h1>
         <p className={styles.lead}>
-          Browse universities by country and city, or search by name. Pick a country on the globe
-          or from the list.
+          Browse universities by country and city, or search by name. The map opens on Europe.
+          Pick a country on the globe or from the list.
         </p>
       </div>
 

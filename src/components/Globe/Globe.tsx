@@ -9,7 +9,8 @@ import {
   Vector3,
 } from 'three'
 import GlobeGl, { type GlobeMethods } from 'react-globe.gl'
-import { createCountryLookup } from '../../lib/countryLookup'
+import { createCountryLocator } from '../../lib/countryLookup'
+import { placeMarkerDots } from '../../lib/markerPlacement'
 import { safeWebsite } from '../../lib/directory'
 import { COUNTRIES, CONTINENT_VIEW, countryByCode, countryById, countryView, type View } from '../../lib/geo'
 import type { Listing } from '../../lib/listings'
@@ -30,7 +31,7 @@ type CountryFeature = {
 
 type GlobeProps = {
   continent: ContinentFilter
-  /** Every university with a map position. Positions are built once per list. */
+  /** Dots to draw: one per country, or every university in the open country. */
   markers: readonly Listing[]
   /** Ids matching the current filters, or null when no filter is set. */
   resultIds: ReadonlySet<string> | null
@@ -54,8 +55,6 @@ type GlobeProps = {
 
 const GLOBE_RADIUS = 100
 const MARKER_ALTITUDE = 0.0095
-/** Below this camera altitude, markers that would overlap on screen are spread apart. */
-const DECLUTTER_ALTITUDE = 0.38
 const COLORS = {
   ocean: '#1F4E79',
   land: '#C5D3C4',
@@ -138,7 +137,7 @@ export default function Globe({
     cityLabels: [] as CityLabel[],
     cityByKey: new Map<string, CityLabel>(),
     regionLabels: [] as LabelCandidate[],
-    continent: 'All' as ContinentFilter,
+    continent: 'Europe' as ContinentFilter,
     selectedCode: null as string | null,
     selectedCity: null as string | null,
     focusLayer: null as MarkerLayer | null,
@@ -161,7 +160,9 @@ export default function Globe({
 
   const globeMaterial = useMemo(() => new MeshPhongMaterial({ color: COLORS.ocean, shininess: 6 }), [])
   const indexById = useMemo(() => new Map(markers.map((m, i) => [m.id, i])), [markers])
-  const countryAt = useMemo(() => (features ? createCountryLookup(features) : null), [features])
+  const locator = useMemo(() => (features ? createCountryLocator(features) : null), [features])
+  /** Parallel to `markers`: false when that dot sits in another country. */
+  const markerVisible = useRef<boolean[]>([])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -266,40 +267,6 @@ export default function Globe({
       )
     }
 
-    // Close-up, fan out university dots that would fall on top of each other, like pins
-    // on a map app. The highlight layer follows the fanned-out dots.
-    if (state.layer) {
-      const pickRadius = Math.max(7, pixels * 0.55 + 4)
-      const moved = state.layer.declutter(
-        camera,
-        width,
-        height,
-        GLOBE_RADIUS,
-        altitude < DECLUTTER_ALTITUDE,
-        pixels * 1.15 + 5,
-        state.landLabels?.placedBoxes ?? [],
-        pickRadius + 2,
-      )
-      if (moved && state.focusLayer) {
-        const indexes: number[] = []
-        if (state.selectedIndex >= 0) indexes.push(state.selectedIndex)
-        if (state.hoverIndex >= 0 && state.hoverIndex !== state.selectedIndex)
-          indexes.push(state.hoverIndex)
-        if (indexes.length > 0) {
-          state.focusLayer.setWorldPositions(indexes.map((i) => state.layer!.positionOf(i)))
-        }
-      }
-    }
-
-    // TEMP DEBUG
-    if (import.meta.env.DEV) {
-      ;(window as unknown as { __dbg?: unknown }).__dbg = {
-        cities: (state.landLabels?.placedBoxes ?? []).map((b) => ({ ...b })),
-        markers: state.layer.debugScreen(camera, width, height),
-        cityNames: Object.fromEntries([...state.cityByKey].map(([key, c]) => [key, { name: c.name, count: c.count }])),
-        clock: performance.now(),
-      }
-    }
     const popup = popupRef.current
     if (popup) {
       const point =
@@ -560,21 +527,38 @@ export default function Globe({
     const globe = globeRef.current
     const layer = live.current.layer
     if (!ready || !globe || !layer) return
-    const positions = markers.map((m) => {
-      const c = globe.getCoords(m.lat as number, m.lng as number, MARKER_ALTITUDE)
-      return new Vector3(c.x, c.y, c.z)
+    // Shift crowded campuses on the ground, once. A move that would enter another
+    // country is rejected, so dots cannot flow across a border. This is not done
+    // every frame: screen-space fanning did that, and it crossed borders.
+    const shapesReady = locator !== null
+    const contains = (code: string, lat: number, lng: number) => {
+      if (!shapesReady || !locator) return true
+      const id = countryByCode(code)?.id
+      if (!id) return true
+      return locator.contains(id, lat, lng)
+    }
+    const placed = placeMarkerDots(markers, contains, {
+      spread: selectedCountry !== null && shapesReady,
     })
-    layer.setPositions(positions)
+    markerVisible.current = placed.map((p) => p.visible)
+    layer.setPositions(
+      placed.map((p) => {
+        const c = globe.getCoords(p.lat, p.lng, MARKER_ALTITUDE)
+        return new Vector3(c.x, c.y, c.z)
+      }),
+    )
     live.current.hoverIndex = -1
-  }, [ready, markers])
+    wake(300)
+  }, [ready, markers, locator, selectedCountry, wake])
 
   useEffect(() => {
     const layer = live.current.layer
     if (!ready || !layer || markers.length === 0) return
     const hidden = { color: COLORS.ink, alpha: 0, scale: 0 }
+    const visible = markerVisible.current
     if (resultIds === null) {
       layer.setStyles((i) =>
-        scopeCodes && !scopeCodes.has(markers[i].countryCode)
+        visible[i] === false || (scopeCodes && !scopeCodes.has(markers[i].countryCode))
           ? hidden
           : {
               color: markers[i].curated ? COLORS.match : COLORS.ink,
@@ -584,13 +568,13 @@ export default function Globe({
       )
     } else {
       layer.setStyles((i) =>
-        resultIds.has(markers[i].id)
+        visible[i] !== false && resultIds.has(markers[i].id)
           ? { color: COLORS.ink, alpha: 1, scale: 1.15 }
           : hidden,
       )
     }
     wake(300)
-  }, [ready, markers, resultIds, scopeCodes, wake])
+  }, [ready, markers, resultIds, scopeCodes, locator, selectedCountry, wake])
 
   /** Draws the hovered and selected markers on top, larger and in marigold. */
   const updateFocusLayer = useCallback(() => {
@@ -602,7 +586,7 @@ export default function Globe({
     if (state.selectedIndex >= 0) indexes.push(state.selectedIndex)
     if (state.hoverIndex >= 0 && state.hoverIndex !== state.selectedIndex)
       indexes.push(state.hoverIndex)
-    // Use the rendered position so the highlight stays on top of a fanned-out dot.
+    // Use the rendered position so the highlight stays on a campus dot that was eased aside.
     state.focusLayer.setPositions(indexes.map((i) => layer.positionOf(i).clone()))
     state.focusLayer.setStyles((n) => ({
       color: COLORS.match,
@@ -663,25 +647,21 @@ export default function Globe({
       if (!globe || !state.layer) return
       const camera = globe.camera() as PerspectiveCamera
       const radius = Math.max(7, state.lastSize * 0.55 + 4)
-      const index = state.layer.pick(camera, x, y, size.width, size.height, radius, GLOBE_RADIUS)
+      // Before a country is open the few overview dots must not steal the click.
+      // Tapping a dot selects the country underneath it.
+      const index = state.selectedCode
+        ? state.layer.pick(camera, x, y, size.width, size.height, radius, GLOBE_RADIUS)
+        : -1
       let city: string | null = null
       let country: string | null = null
       if (index < 0) {
         // City names are printed on the land, so they are hit-tested after university dots
         // and before the country underneath.
         city = state.landLabels?.pick(x, y) ?? null
-        if (!city && countryAt) {
+        if (!city && locator) {
           const coords = globe.toGlobeCoords(x, y)
-          if (coords) country = countryAt(coords.lat, coords.lng)
+          if (coords) country = locator.countryAt(coords.lat, coords.lng)
         }
-      }
-      ;(window as unknown as { __pick?: unknown }).__pick = {
-        x: Math.round(x),
-        y: Math.round(y),
-        index,
-        city,
-        country,
-        at: Math.round(performance.now()),
       }
       const changed = index !== state.hoverIndex
       const cityChanged = city !== state.hoverCity
@@ -697,7 +677,7 @@ export default function Globe({
         frameRef.current.dataset.cursor = index >= 0 || city || country ? 'pointer' : 'grab'
       }
     },
-    [size.width, size.height, countryAt, markers, hoverUniversity, updateFocusLayer, wake],
+    [size.width, size.height, locator, markers, hoverUniversity, updateFocusLayer, wake],
   )
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {

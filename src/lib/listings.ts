@@ -82,6 +82,67 @@ export function hasActiveFilter(filter: ListFilter): boolean {
   return filter.country !== null || filter.city !== null || isSearching(filter.query)
 }
 
+/**
+ * How many search hits to draw before a country is open.
+ * A short name can match thousands of universities; the list still has all of them.
+ */
+export const SEARCH_MARKER_CAP = 80
+
+/**
+ * Dots for the globe. Until a country is open, one dot per country (a hand-checked
+ * record when there is one). Opening a country draws every matching university.
+ */
+export function markersForGlobe(
+  listings: readonly Listing[],
+  filter: ListFilter,
+  /** Drawn even when the overview cap would leave it out, so a chosen card can fly to it. */
+  pinId?: string | null,
+): Listing[] {
+  const onMap = (listing: Listing) =>
+    listing.lat !== null &&
+    listing.lng !== null &&
+    (!filter.codes || filter.codes.has(listing.countryCode))
+
+  if (filter.country) return withPin(listings, filter, filterListings(listings, filter).filter(onMap), pinId)
+
+  if (isSearching(filter.query)) {
+    return withPin(
+      listings,
+      filter,
+      filterListings(listings, filter).filter(onMap).slice(0, SEARCH_MARKER_CAP),
+      pinId,
+    )
+  }
+
+  // Listings are hand-checked first, so the first dot kept for a country is curated.
+  const seen = new Set<string>()
+  const overview: Listing[] = []
+  for (const listing of listings) {
+    if (!onMap(listing) || seen.has(listing.countryCode)) continue
+    seen.add(listing.countryCode)
+    overview.push(listing)
+  }
+  return withPin(listings, filter, overview, pinId)
+}
+
+function withPin(
+  listings: readonly Listing[],
+  filter: ListFilter,
+  chosen: Listing[],
+  pinId?: string | null,
+): Listing[] {
+  if (!pinId || chosen.some((listing) => listing.id === pinId)) return chosen
+  const extra = listings.find(
+    (listing) =>
+      listing.id === pinId &&
+      listing.lat !== null &&
+      listing.lng !== null &&
+      (!filter.codes || filter.codes.has(listing.countryCode)) &&
+      (!filter.country || listing.countryCode === filter.country),
+  )
+  return extra ? [...chosen, extra] : chosen
+}
+
 export function filterListings(listings: readonly Listing[], filter: ListFilter): Listing[] {
   const term = isSearching(filter.query) ? normalizeForSearch(filter.query.trim()) : ''
   return listings.filter((l) => {

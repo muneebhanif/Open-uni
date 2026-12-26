@@ -15,6 +15,7 @@ import {
   countryOptions,
   filterListings,
   hasActiveFilter,
+  markersForGlobe,
 } from './lib/listings'
 import { DESKTOP_QUERY, useMediaQuery } from './lib/useMediaQuery'
 import { loadUniversities } from './lib/validateUniversities'
@@ -26,6 +27,7 @@ if (problems.length > 0) console.warn('OpenUni data problems:', problems)
 export default function App() {
   const continent = useFilters((s) => s.continent)
   const selectedCountry = useFilters((s) => s.selectedCountry)
+  const selectedUniversity = useFilters((s) => s.selectedUniversity)
   const city = useFilters((s) => s.city)
   const query = useDeferredValue(useFilters((s) => s.query))
   const sheetOpen = useFilters((s) => s.sheetOpen)
@@ -61,7 +63,16 @@ export default function App() {
     () => (hasFilter ? new Set(results.map((l) => l.id)) : null),
     [hasFilter, results],
   )
-  const markers = useMemo(() => listings.filter((l) => l.lat !== null && l.lng !== null), [listings])
+  // One dot per country until a country is open, then every university in that country.
+  // The array keeps its identity when the chosen university is already in that set.
+  const markerSource = useMemo(
+    () => markersForGlobe(listings, { codes: scope, country: selectedCode, city, query }),
+    [listings, scope, selectedCode, city, query],
+  )
+  const globeMarkers = useMemo(() => {
+    if (!selectedUniversity || markerSource.some((dot) => dot.id === selectedUniversity)) return markerSource
+    return markersForGlobe(listings, { codes: scope, country: selectedCode, city, query }, selectedUniversity)
+  }, [markerSource, selectedUniversity, listings, scope, selectedCode, city, query])
 
   // Centre the globe in the area beside the sidebar (desktop) or between the bars (mobile).
   const viewOffset = useMemo(
@@ -115,7 +126,7 @@ export default function App() {
       globe={
         <GlobeStage
           continent={continent}
-          markers={markers}
+          markers={globeMarkers}
           resultIds={resultIds}
           resultCodes={resultCodes}
           scopeCodes={scope}
