@@ -18,6 +18,7 @@ import type { ContinentFilter } from '../../lib/types'
 import { getHardwareProfile } from '../../lib/hardware'
 import { REDUCED_MOTION_QUERY, useMediaQuery } from '../../lib/useMediaQuery'
 import { useFilters } from '../../store/useFilters'
+import { buildCountrySurface, type CountrySurface } from './countrySurface'
 import { LabelLayer, type LabelCandidate } from './labelLayer'
 import { LandLabelLayer, type LandCity } from './landLabelLayer'
 import { MarkerLayer } from './markerLayer'
@@ -89,8 +90,24 @@ type CountryLabel = { candidate: LabelCandidate; area: number; continent: string
 type CityLabel = LandCity & { candidate: LabelCandidate; count: number; code: string }
 
 const hardware = getHardwareProfile()
-const MAX_PIXEL_RATIO = hardware.softwareRenderer ? 1 : hardware.lowPower ? 1.25 : 2
-const POLYGON_SIDES = hardware.lowPower ? 'rgba(0, 0, 0, 0)' : 'rgba(20, 35, 59, 0.15)'
+/** Phones stay at 1. Desktops cap at 1.5 so a full-screen globe is not four times the pixels. */
+const MAX_PIXEL_RATIO = hardware.phone || hardware.softwareRenderer ? 1 : hardware.lowPower ? 1.25 : 1.5
+/** While the camera moves, draw into a smaller buffer. The settled frame is full quality. */
+const MOVE_PIXEL_RATIO = 1
+/**
+ * Degrees between extra land vertices. Higher is coarser and faster.
+ * 1 is the finest setting and the slowest to build, so phones do not use it.
+ */
+const POLYGON_CURVE = hardware.phone || hardware.lowPower ? 4 : 2
+/** globe.gl polygons are unused. Land is one merged mesh; see countrySurface.ts. */
+const NO_POLYGONS: CountryFeature[] = []
+const RENDERER_CONFIG = {
+  // MSAA multiplies the fill cost of a full-screen globe. Coasts already have a stroke.
+  antialias: false,
+  // An opaque buffer skips per-frame page compositing. Phones give up the corner gradient.
+  alpha: !hardware.phone,
+  powerPreference: 'high-performance' as const,
+}
 
 /** Marker size in CSS pixels for a camera altitude (in globe radii). */
 function markerSize(altitude: number): number {
@@ -130,6 +147,7 @@ export default function Globe({
   // Mutable state the render loop reads without causing React renders.
   const live = useRef({
     layer: null as MarkerLayer | null,
+    surface: null as CountrySurface | null,
     regionLines: null as LineSegments | null,
     labels: null as LabelLayer | null,
     landLabels: null as LandLabelLayer | null,
@@ -152,6 +170,8 @@ export default function Globe({
     flyUntil: 0,
     frame: 0,
     dragging: false,
+    /** Last time map labels were laid out. Throttled while the camera is coasting. */
+    labelsAt: 0,
     lastSize: 0,
     pointer: null as { x: number; y: number } | null,
     pickQueued: false,
@@ -223,7 +243,15 @@ export default function Globe({
       state.lastSize = pixels
     }
 
-    if (state.labels) {
+    // Labels are hidden while dragging and refreshed at most ~20 times a second while
+    // the camera coasts. Laying them out on every frame is what makes a spin feel heavy.
+    const labelsRoot = labelsRef.current
+    const showLabels = !state.dragging
+    if (labelsRoot) labelsRoot.style.visibility = showLabels ? '' : 'hidden'
+    if (state.landLabels) state.landLabels.object.visible = showLabels
+    const now = performance.now()
+    if (showLabels && state.labels && (!state.awake || now - state.labelsAt >= 48)) {
+      state.labelsAt = now
       const candidates: LabelCandidate[] = []
       const close = altitude < 0.5
       const minArea =
@@ -287,6 +315,33 @@ export default function Globe({
     syncRef.current = sync
   }, [sync])
 
+  const applyPixelRatio = useCallback((moving: boolean) => {
+    const globe = globeRef.current
+    if (!globe) return
+    const renderer = globe.renderer()
+    const canvas = renderer.domElement
+    const width = canvas.clientWidth
+    const height = canvas.clientHeight
+    if (width < 2 || height < 2) return
+    const dpr = window.devicePixelRatio || 1
+    const next = moving ? Math.min(MOVE_PIXEL_RATIO, dpr) : Math.min(dpr, MAX_PIXEL_RATIO)
+    if (renderer.getPixelRatio() === next) return
+    renderer.setPixelRatio(next)
+    renderer.setSize(width, height, false)
+    live.current.layer?.setPixelRatio(next)
+    live.current.focusLayer?.setPixelRatio(next)
+  }, [])
+
+  const applyQuality = useCallback(
+    (moving: boolean) => {
+      const root = document.documentElement
+      if (moving) root.dataset.globeMoving = 'true'
+      else delete root.dataset.globeMoving
+      applyPixelRatio(moving)
+    },
+    [applyPixelRatio],
+  )
+
   /**
    * Renders for at least `ms` milliseconds, then pauses the render loop to save power.
    * The pause is checked inside the frame loop, so a camera flight always finishes first.
@@ -298,6 +353,7 @@ export default function Globe({
     state.sleepAt = Math.max(state.sleepAt, performance.now() + ms)
     if (state.awake) return
     state.awake = true
+    applyQuality(true)
     globe.resumeAnimation()
     const loop = () => {
       const s = live.current
@@ -312,18 +368,22 @@ export default function Globe({
           // the camera inside that draw tick. So on the last frame apply the settled camera
           // pose, sync overlays to it, draw once, then stop the loop for good.
           g.pauseAnimation()
+          // Restore the sharp buffer before the last draw, then allow panel blur.
+          // Blur samples the canvas, so it has to wait until that draw exists.
+          applyPixelRatio(false)
           const camera = g.camera() as PerspectiveCamera
           camera.lookAt(g.controls().target)
           camera.updateMatrixWorld()
           syncRef.current()
           g.renderer().render(g.scene(), camera)
+          delete document.documentElement.dataset.globeMoving
         }
         return
       }
       s.frame = requestAnimationFrame(loop)
     }
     state.frame = requestAnimationFrame(loop)
-  }, [])
+  }, [applyPixelRatio, applyQuality])
 
   useEffect(() => {
     const state = live.current
@@ -335,6 +395,7 @@ export default function Globe({
       state.labels?.clear()
       state.landLabels?.dispose()
       state.regionLines?.geometry.dispose()
+      delete document.documentElement.dataset.globeMoving
     }
   }, [])
 
@@ -358,7 +419,8 @@ export default function Globe({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO))
     const controls = globe.controls()
     controls.enableDamping = true
-    controls.dampingFactor = 0.12
+    // Higher factor stops the coast sooner, so phones spend less time redrawing.
+    controls.dampingFactor = hardware.phone ? 0.22 : 0.14
     controls.rotateSpeed = 0.6
     controls.zoomSpeed = 0.8
     controls.minDistance = GLOBE_RADIUS * 1.08
@@ -848,30 +910,43 @@ export default function Globe({
     [features, continent],
   )
 
-  const resultKey = [...resultCodes].sort().join(',')
-  const capColor = useMemo(() => {
-    const codes = new Set(resultKey ? resultKey.split(',') : [])
-    return (feature: object) => {
-      const id = (feature as CountryFeature).properties.id
+  const countryColor = useCallback(
+    (id: string) => {
       const code = countryById(id)?.code
-      if (code && codes.has(code)) return COLORS.result
+      if (code && resultCodes.has(code)) return COLORS.result
       return id === selectedCountry ? COLORS.landSelected : COLORS.land
-    }
-  }, [resultKey, selectedCountry])
+    },
+    [resultCodes, selectedCountry],
+  )
+  const countryColorRef = useRef(countryColor)
+  useEffect(() => {
+    countryColorRef.current = countryColor
+  }, [countryColor])
 
-  const altitude = useCallback(
-    (feature: object) => ((feature as CountryFeature).properties.id === selectedCountry ? 0.008 : 0.004),
-    [selectedCountry],
-  )
-  const strokeColor = useCallback(
-    (feature: object) =>
-      (feature as CountryFeature).properties.id === selectedCountry ? COLORS.ink : 'rgba(255,255,255,0.75)',
-    [selectedCountry],
-  )
+  // Rebuild only when the continent changes. Highlight colours are written into the
+  // existing buffer so selecting a country does not tessellate the coast again.
+  useEffect(() => {
+    const globe = globeRef.current
+    const state = live.current
+    if (!ready || !globe) return
+    const surface = buildCountrySurface(visible, POLYGON_CURVE)
+    surface.paint((id) => countryColorRef.current(id))
+    globe.scene().add(surface.land, surface.strokes)
+    state.surface = surface
+    wake(300)
+    return () => {
+      globe.scene().remove(surface.land, surface.strokes)
+      surface.dispose()
+      if (state.surface === surface) state.surface = null
+    }
+  }, [ready, visible, wake])
 
   useEffect(() => {
-    if (ready) wake(500)
-  }, [ready, visible, capColor, altitude, wake])
+    const surface = live.current.surface
+    if (!ready || !surface) return
+    surface.paint(countryColor)
+    wake(150)
+  }, [ready, countryColor, wake])
 
   if (failed) {
     return (
@@ -901,22 +976,16 @@ export default function Globe({
           ref={globeRef}
           width={size.width}
           height={size.height}
-          backgroundColor="rgba(0,0,0,0)"
-          rendererConfig={{ antialias: !hardware.softwareRenderer, alpha: true, powerPreference: 'high-performance' }}
+          backgroundColor={hardware.phone ? '#eef2f4' : 'rgba(0,0,0,0)'}
+          rendererConfig={RENDERER_CONFIG}
           enablePointerInteraction={false}
           animateIn={false}
           globeMaterial={globeMaterial}
-          showAtmosphere
+          showAtmosphere={!hardware.phone}
           atmosphereColor="#6f9bc4"
           atmosphereAltitude={0.14}
           onGlobeReady={handleReady}
-          polygonsData={visible}
-          polygonCapColor={capColor}
-          polygonSideColor={() => POLYGON_SIDES}
-          polygonStrokeColor={strokeColor}
-          polygonAltitude={altitude}
-          polygonCapCurvatureResolution={4}
-          polygonsTransitionDuration={0}
+          polygonsData={NO_POLYGONS}
         />
       )}
 

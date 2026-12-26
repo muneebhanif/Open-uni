@@ -22,6 +22,23 @@ describe('countryAt', () => {
   })
 })
 
+describe('contains real coastlines', () => {
+  const locator = createCountryLocator(geojson.features)
+
+  it('keeps a city inside its own country', () => {
+    expect(locator.contains('IT', 41.9, 12.5)).toBe(true)
+    expect(locator.contains('FR', 48.86, 2.35)).toBe(true)
+    expect(locator.contains('DE', 52.52, 13.4)).toBe(true)
+    expect(locator.contains('MT', 35.9, 14.51)).toBe(true)
+    expect(locator.contains('SG', 1.35, 103.82)).toBe(true)
+  })
+
+  it('rejects a city that sits in a neighbour', () => {
+    expect(locator.contains('DE', 48.86, 2.35)).toBe(false)
+    expect(locator.contains('FR', 52.52, 13.4)).toBe(false)
+  })
+})
+
 describe('contains', () => {
   const square = (id: string, minLng: number, minLat: number, maxLng: number, maxLat: number) => ({
     properties: { id },

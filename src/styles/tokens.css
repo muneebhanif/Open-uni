@@ -70,9 +70,11 @@
   --duration-base: 220ms;
 }
 
-/* Low-power devices: cheaper panels. The blur is dropped globally (global.css) and the
-   glass becomes a little more opaque so text stays readable. */
-:root[data-low-power='true'] {
+/* Low-power devices, and every device while the globe is moving: cheaper panels.
+   The blur is dropped globally (global.css) and the glass becomes a little more
+   opaque so text stays readable. Blur over a live WebGL canvas is re-sampled every frame. */
+:root[data-low-power='true'],
+:root[data-globe-moving='true'] {
   --glass-bg: rgb(255 255 255 / 0.84);
   --glass-bg-strong: rgb(255 255 255 / 0.92);
   --glass-field: rgb(255 255 255 / 0.82);

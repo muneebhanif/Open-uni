@@ -1,8 +1,10 @@
 export type HardwareProfile = {
-  /** Few cores, little memory or software graphics: use lighter rendering. */
+  /** Few cores, little memory, a phone, or software graphics: use lighter rendering. */
   lowPower: boolean
   /** No GPU acceleration (SwiftShader, llvmpipe): skip MSAA and extra map geometry. */
   softwareRenderer: boolean
+  /** A phone or a small touch screen. The globe uses the lightest settings. */
+  phone: boolean
 }
 
 let cached: HardwareProfile | null = null
@@ -32,7 +34,20 @@ export function getHardwareProfile(): HardwareProfile {
     typeof navigator !== 'undefined'
       ? ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8)
       : 8
-  cached = { lowPower: softwareRenderer || cores <= 4 || memory <= 4, softwareRenderer }
+  let phone = false
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      phone =
+        window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(max-width: 820px)').matches
+    }
+  } catch {
+    phone = false
+  }
+  cached = {
+    phone,
+    softwareRenderer,
+    lowPower: softwareRenderer || phone || cores <= 4 || memory <= 4,
+  }
   return cached
 }
 

@@ -6,7 +6,8 @@
   box-sizing: border-box;
 }
 
-:root[data-low-power='true'] * {
+:root[data-low-power='true'] *,
+:root[data-globe-moving='true'] * {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }

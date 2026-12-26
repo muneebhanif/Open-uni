@@ -133,7 +133,9 @@ and re-run the script; the directory entry is dropped automatically.
   crowded campuses are separated by a few kilometres that cannot cross the border. Region
   boundaries are also a single draw call.
 - **Idle rendering:** the globe stops rendering when nothing moves. It wakes on interaction and
-  always finishes camera flights first. Pixel ratio is capped at 2.
+  always finishes camera flights first. Pixel ratio is capped at 1.5 on a desktop and at 1 on a
+  phone, and it drops to 1 while the globe is moving. Country shapes are one mesh, with no
+  extruded sides.
 - **Lazy loading:** the globe code, the directory and the region files are loaded on demand.
   Typing in search is deferred, so the input never stutters.
 - **Accessibility:** everything on the globe is also in the list. Filters, chips, cards and the
