@@ -1,0 +1,20 @@
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  padding: var(--space-8) var(--space-12);
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-float);
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-14);
+}
+
+.count {
+  color: var(--muted);
+  font-size: var(--text-14);
+}

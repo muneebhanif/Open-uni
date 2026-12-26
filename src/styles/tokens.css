@@ -1,0 +1,97 @@
+/*
+ * OpenUni design tokens. See SPEC.md, section 1.
+ * Every component style should reference these variables, never raw values.
+ */
+:root {
+  /* Color */
+  --paper: #eef2f4;
+  --surface: #ffffff;
+  --ink: #14233b;
+  --muted: #56657a;
+  --ocean: #1f4e79;
+  --land: #c5d3c4;
+  --match: #e5a100;
+
+  /* Derived color (tints of the base tokens) */
+  --line: rgb(20 35 59 / 0.12);
+  --line-strong: rgb(20 35 59 / 0.22);
+  --ink-hover: #22375a;
+  --ocean-tint: rgb(31 78 121 / 0.08);
+  --match-tint: rgb(229 161 0 / 0.14);
+  --match-ink: #7a5600;
+  --danger: #b3261e;
+
+  /* Type */
+  --font-heading: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-25: 1.5625rem;
+  --text-31: 1.9375rem;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+
+  /* Spacing */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+
+  /* Glass (floating panels over the globe) */
+  --glass-bg: rgb(255 255 255 / 0.58);
+  --glass-bg-strong: rgb(255 255 255 / 0.74);
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-shadow: 0 1px 1px rgb(20 35 59 / 0.04), 0 12px 40px rgb(20 35 59 / 0.14);
+  --glass-field: rgb(255 255 255 / 0.66);
+  --glass-field-border: rgb(20 35 59 / 0.12);
+  --glass-hover: rgb(255 255 255 / 0.86);
+
+  /* Shape */
+  --radius-control: 6px;
+  --radius-panel: 14px;
+  --shadow-float: 0 1px 2px rgb(20 35 59 / 0.06), 0 8px 24px rgb(20 35 59 / 0.12);
+
+  /* Layout */
+  --header-height: 60px;
+  --sidebar-width: 392px;
+  --panel-gap: 16px;
+  --breakpoint-desktop: 1024px; /* reference only; media queries use the literal */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+}
+
+/* Low-power devices: cheaper panels. The blur is dropped globally (global.css) and the
+   glass becomes a little more opaque so text stays readable. */
+:root[data-low-power='true'] {
+  --glass-bg: rgb(255 255 255 / 0.84);
+  --glass-bg-strong: rgb(255 255 255 / 0.92);
+  --glass-field: rgb(255 255 255 / 0.82);
+  --glass-hover: rgb(255 255 255 / 0.96);
+  --glass-blur: blur(0px);
+  --glass-shadow: 0 1px 1px rgb(20 35 59 / 0.05), 0 8px 22px rgb(20 35 59 / 0.12);
+}
+
+/* Browsers without backdrop blur get more opaque panels so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: rgb(255 255 255 / 0.94);
+    --glass-bg-strong: rgb(255 255 255 / 0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

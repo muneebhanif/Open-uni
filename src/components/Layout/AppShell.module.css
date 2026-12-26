@@ -1,0 +1,140 @@
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* Overlay passes pointer events through to the globe except on its panels. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  padding: var(--panel-gap);
+  pointer-events: none;
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+.skipLink {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 100;
+  padding: var(--space-8) var(--space-12);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius-control);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Desktop */
+.desktop {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.sidebar {
+  composes: glass;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* One scroll area holds filters, Clear filters and the result list. Nothing can be
+   clipped on short windows, and the whole panel is always scrollable. */
+.sidebarScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(20 35 59 / 0.35) transparent;
+}
+
+.sidebarScroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sidebarScroll::-webkit-scrollbar-thumb {
+  background: rgb(20 35 59 / 0.28);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+.sidebarScroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(20 35 59 / 0.45);
+}
+
+.filters {
+  padding: var(--space-24) var(--space-24) var(--space-16);
+  border-bottom: 1px solid rgb(20 35 59 / 0.08);
+}
+
+.results {
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+
+/* Short laptop screens: tighter spacing gives the results more room right away. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .filters {
+    padding: var(--space-16) var(--space-24) var(--space-12);
+  }
+
+  .results {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+}
+
+/* Mobile */
+.mobile {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.filtersBar {
+  composes: glass;
+  padding: var(--space-12);
+  border-radius: 16px;
+  pointer-events: auto;
+}
+
+@media (max-width: 1023.98px) {
+  .overlay {
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+}

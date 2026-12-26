@@ -1,0 +1,43 @@
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  color: var(--muted);
+  text-align: center;
+}
+
+.fallbackTitle {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+}
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.orb {
+  width: min(60vmin, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.22), transparent 45%),
+    radial-gradient(circle at 50% 50%, var(--ocean) 0%, #173c5e 100%);
+  box-shadow: inset -18px -24px 48px rgb(0 0 0 / 0.25);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}

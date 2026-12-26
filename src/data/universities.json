@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "politecnico-di-milano",
+    "name": "Politecnico di Milano",
+    "countryCode": "IT",
+    "city": "Milan",
+    "lat": 45.4781,
+    "lng": 9.2273,
+    "website": "https://www.polimi.it/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.polimi.it/en/prospective-students",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "politecnico-di-torino",
+    "name": "Politecnico di Torino",
+    "countryCode": "IT",
+    "city": "Turin",
+    "lat": 45.0628,
+    "lng": 7.6623,
+    "website": "https://www.polito.it/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.polito.it/en/education",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-bologna",
+    "name": "University of Bologna",
+    "countryCode": "IT",
+    "city": "Bologna",
+    "lat": 44.4968,
+    "lng": 11.3523,
+    "website": "https://www.unibo.it/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.unibo.it/en/study",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-padua",
+    "name": "University of Padua",
+    "countryCode": "IT",
+    "city": "Padua",
+    "lat": 45.4072,
+    "lng": 11.8768,
+    "website": "https://www.unipd.it/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.unipd.it/en",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "sapienza-university-of-rome",
+    "name": "Sapienza University of Rome",
+    "countryCode": "IT",
+    "city": "Rome",
+    "lat": 41.9028,
+    "lng": 12.5144,
+    "website": "https://www.uniroma1.it/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.uniroma1.it/en",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-pisa",
+    "name": "University of Pisa",
+    "countryCode": "IT",
+    "city": "Pisa",
+    "lat": 43.7203,
+    "lng": 10.4017,
+    "website": "https://www.unipi.it/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.unipi.it/en/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "technical-university-of-munich",
+    "name": "Technical University of Munich",
+    "countryCode": "DE",
+    "city": "Munich",
+    "lat": 48.1497,
+    "lng": 11.5679,
+    "website": "https://www.tum.de/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.tum.de/en/studies/application",
+    "sourceUrl": "https://www.tum.de/en/studies/application",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "rwth-aachen-university",
+    "name": "RWTH Aachen University",
+    "countryCode": "DE",
+    "city": "Aachen",
+    "lat": 50.7787,
+    "lng": 6.0653,
+    "website": "https://www.rwth-aachen.de/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": null,
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "technische-universitat-berlin",
+    "name": "Technische Universität Berlin",
+    "countryCode": "DE",
+    "city": "Berlin",
+    "lat": 52.5125,
+    "lng": 13.3269,
+    "website": "https://www.tu.berlin/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.tu.berlin/en/studying/applying-and-enrolling",
+    "sourceUrl": "https://www.tu.berlin/en/studying/applying-and-enrolling",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "karlsruhe-institute-of-technology",
+    "name": "Karlsruhe Institute of Technology",
+    "countryCode": "DE",
+    "city": "Karlsruhe",
+    "lat": 49.0069,
+    "lng": 8.4037,
+    "website": "https://www.kit.edu/english/index.php",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.kit.edu/english/index.php",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-stuttgart",
+    "name": "University of Stuttgart",
+    "countryCode": "DE",
+    "city": "Stuttgart",
+    "lat": 48.7452,
+    "lng": 9.1058,
+    "website": "https://www.uni-stuttgart.de/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.uni-stuttgart.de/en/study/application/",
+    "sourceUrl": "https://www.uni-stuttgart.de/en/study/application/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "lmu-munich",
+    "name": "LMU Munich",
+    "countryCode": "DE",
+    "city": "Munich",
+    "lat": 48.1508,
+    "lng": 11.5806,
+    "website": "https://www.lmu.de/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.lmu.de/en/study/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "heidelberg-university",
+    "name": "Heidelberg University",
+    "countryCode": "DE",
+    "city": "Heidelberg",
+    "lat": 49.4093,
+    "lng": 8.7068,
+    "website": "https://www.uni-heidelberg.de/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.uni-heidelberg.de/en/study",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "freie-universitat-berlin",
+    "name": "Freie Universität Berlin",
+    "countryCode": "DE",
+    "city": "Berlin",
+    "lat": 52.4539,
+    "lng": 13.2904,
+    "website": "https://www.fu-berlin.de/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.fu-berlin.de/en/studium/bewerbung/index.html",
+    "sourceUrl": "https://www.fu-berlin.de/en/studium/bewerbung/index.html",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-freiburg",
+    "name": "University of Freiburg",
+    "countryCode": "DE",
+    "city": "Freiburg",
+    "lat": 47.9941,
+    "lng": 7.8467,
+    "website": "https://www.uni-freiburg.de/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.uni-freiburg.de/en/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "tu-darmstadt",
+    "name": "TU Darmstadt",
+    "countryCode": "DE",
+    "city": "Darmstadt",
+    "lat": 49.8754,
+    "lng": 8.6561,
+    "website": "https://www.tu-darmstadt.de/index.en.jsp",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.tu-darmstadt.de/studieren/index.en.jsp",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "kth-royal-institute-of-technology",
+    "name": "KTH Royal Institute of Technology",
+    "countryCode": "SE",
+    "city": "Stockholm",
+    "lat": 59.3498,
+    "lng": 18.0707,
+    "website": "https://www.kth.se/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.kth.se/en/studies/master",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "chalmers-university-of-technology",
+    "name": "Chalmers University of Technology",
+    "countryCode": "SE",
+    "city": "Gothenburg",
+    "lat": 57.6897,
+    "lng": 11.9744,
+    "website": "https://www.chalmers.se/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.chalmers.se/en/education/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "lund-university",
+    "name": "Lund University",
+    "countryCode": "SE",
+    "city": "Lund",
+    "lat": 55.7047,
+    "lng": 13.191,
+    "website": "https://www.lunduniversity.lu.se/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.lunduniversity.lu.se/study",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "uppsala-university",
+    "name": "Uppsala University",
+    "countryCode": "SE",
+    "city": "Uppsala",
+    "lat": 59.8586,
+    "lng": 17.6389,
+    "website": "https://www.uu.se/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.uu.se/en/study",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "stockholm-university",
+    "name": "Stockholm University",
+    "countryCode": "SE",
+    "city": "Stockholm",
+    "lat": 59.3653,
+    "lng": 18.0596,
+    "website": "https://www.su.se/english/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.su.se/english/education",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "linkoping-university",
+    "name": "Linköping University",
+    "countryCode": "SE",
+    "city": "Linköping",
+    "lat": 58.3977,
+    "lng": 15.5761,
+    "website": "https://liu.se/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://liu.se/en/education",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-gothenburg",
+    "name": "University of Gothenburg",
+    "countryCode": "SE",
+    "city": "Gothenburg",
+    "lat": 57.6985,
+    "lng": 11.954,
+    "website": "https://www.gu.se/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.gu.se/en/study-in-gothenburg/apply",
+    "sourceUrl": "https://www.gu.se/en/study-in-gothenburg/apply",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "umea-university",
+    "name": "Umeå University",
+    "countryCode": "SE",
+    "city": "Umeå",
+    "lat": 63.8197,
+    "lng": 20.3068,
+    "website": "https://www.umu.se/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.umu.se/en/education/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "imperial-college-london",
+    "name": "Imperial College London",
+    "countryCode": "GB",
+    "city": "London",
+    "lat": 51.4988,
+    "lng": -0.1749,
+    "website": "https://www.imperial.ac.uk/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.imperial.ac.uk/study/apply/postgraduate-taught/",
+    "sourceUrl": "https://www.imperial.ac.uk/study/apply/postgraduate-taught/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-college-london",
+    "name": "University College London",
+    "countryCode": "GB",
+    "city": "London",
+    "lat": 51.5246,
+    "lng": -0.134,
+    "website": "https://www.ucl.ac.uk/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.ucl.ac.uk/prospective-students/graduate/apply",
+    "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/apply",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-edinburgh",
+    "name": "University of Edinburgh",
+    "countryCode": "GB",
+    "city": "Edinburgh",
+    "lat": 55.9445,
+    "lng": -3.1892,
+    "website": "https://www.ed.ac.uk/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://study.ed.ac.uk/postgraduate/applying",
+    "sourceUrl": "https://study.ed.ac.uk/postgraduate/applying",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-manchester",
+    "name": "University of Manchester",
+    "countryCode": "GB",
+    "city": "Manchester",
+    "lat": 53.4668,
+    "lng": -2.2339,
+    "website": "https://www.manchester.ac.uk/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.manchester.ac.uk/study/masters/admissions/",
+    "sourceUrl": "https://www.manchester.ac.uk/study/masters/admissions/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-glasgow",
+    "name": "University of Glasgow",
+    "countryCode": "GB",
+    "city": "Glasgow",
+    "lat": 55.8721,
+    "lng": -4.2882,
+    "website": "https://www.gla.ac.uk/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.gla.ac.uk/postgraduate/how-to-apply-for-a-postgraduate-taught-degree/",
+    "sourceUrl": "https://www.gla.ac.uk/postgraduate/how-to-apply-for-a-postgraduate-taught-degree/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "trinity-college-dublin",
+    "name": "Trinity College Dublin",
+    "countryCode": "IE",
+    "city": "Dublin",
+    "lat": 53.3438,
+    "lng": -6.2546,
+    "website": "https://www.tcd.ie/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.tcd.ie/study/apply/",
+    "sourceUrl": "https://www.tcd.ie/study/apply/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "delft-university-of-technology",
+    "name": "Delft University of Technology",
+    "countryCode": "NL",
+    "city": "Delft",
+    "lat": 52.0022,
+    "lng": 4.3736,
+    "website": "https://www.tudelft.nl/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.tudelft.nl/en/education/admission-and-application",
+    "sourceUrl": "https://www.tudelft.nl/en/education/admission-and-application",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "eindhoven-university-of-technology",
+    "name": "Eindhoven University of Technology",
+    "countryCode": "NL",
+    "city": "Eindhoven",
+    "lat": 51.4486,
+    "lng": 5.4903,
+    "website": "https://www.tue.nl/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.tue.nl/en/education/graduate-school",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-twente",
+    "name": "University of Twente",
+    "countryCode": "NL",
+    "city": "Enschede",
+    "lat": 52.2394,
+    "lng": 6.8506,
+    "website": "https://www.utwente.nl/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.utwente.nl/en/education/master/application-admission/",
+    "sourceUrl": "https://www.utwente.nl/en/education/master/application-admission/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-amsterdam",
+    "name": "University of Amsterdam",
+    "countryCode": "NL",
+    "city": "Amsterdam",
+    "lat": 52.3555,
+    "lng": 4.9558,
+    "website": "https://www.uva.nl/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.uva.nl/en",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "leiden-university",
+    "name": "Leiden University",
+    "countryCode": "NL",
+    "city": "Leiden",
+    "lat": 52.1572,
+    "lng": 4.485,
+    "website": "https://www.universiteitleiden.nl/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.universiteitleiden.nl/en/education/admission-and-application",
+    "sourceUrl": "https://www.universiteitleiden.nl/en/education/admission-and-application",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-groningen",
+    "name": "University of Groningen",
+    "countryCode": "NL",
+    "city": "Groningen",
+    "lat": 53.2194,
+    "lng": 6.5665,
+    "website": "https://www.rug.nl/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.rug.nl/education/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "ku-leuven",
+    "name": "KU Leuven",
+    "countryCode": "BE",
+    "city": "Leuven",
+    "lat": 50.8775,
+    "lng": 4.7005,
+    "website": "https://www.kuleuven.be/english/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.kuleuven.be/english/apply",
+    "sourceUrl": "https://www.kuleuven.be/english/apply",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "ghent-university",
+    "name": "Ghent University",
+    "countryCode": "BE",
+    "city": "Ghent",
+    "lat": 51.0449,
+    "lng": 3.7253,
+    "website": "https://www.ugent.be/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.ugent.be/prospect/en/administration/application",
+    "sourceUrl": "https://www.ugent.be/prospect/en/administration/application",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "tu-wien",
+    "name": "TU Wien",
+    "countryCode": "AT",
+    "city": "Vienna",
+    "lat": 48.1986,
+    "lng": 16.3699,
+    "website": "https://www.tuwien.at/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.tuwien.at/en/studies/admission",
+    "sourceUrl": "https://www.tuwien.at/en/studies/admission",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "eth-zurich",
+    "name": "ETH Zurich",
+    "countryCode": "CH",
+    "city": "Zurich",
+    "lat": 47.3763,
+    "lng": 8.5476,
+    "website": "https://ethz.ch/en.html",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://ethz.ch/en/studies/master/application.html",
+    "sourceUrl": "https://ethz.ch/en/studies/master/application.html",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "epfl",
+    "name": "EPFL",
+    "countryCode": "CH",
+    "city": "Lausanne",
+    "lat": 46.5191,
+    "lng": 6.5668,
+    "website": "https://www.epfl.ch/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.epfl.ch/education/admission/",
+    "sourceUrl": "https://www.epfl.ch/education/admission/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "aalto-university",
+    "name": "Aalto University",
+    "countryCode": "FI",
+    "city": "Espoo",
+    "lat": 60.1867,
+    "lng": 24.8283,
+    "website": "https://www.aalto.fi/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.aalto.fi/en/admissions",
+    "sourceUrl": "https://www.aalto.fi/en/admissions",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-helsinki",
+    "name": "University of Helsinki",
+    "countryCode": "FI",
+    "city": "Helsinki",
+    "lat": 60.1699,
+    "lng": 24.951,
+    "website": "https://www.helsinki.fi/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.helsinki.fi/en/admissions-and-education",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "technical-university-of-denmark",
+    "name": "Technical University of Denmark",
+    "countryCode": "DK",
+    "city": "Kongens Lyngby",
+    "lat": 55.786,
+    "lng": 12.523,
+    "website": "https://www.dtu.dk/english",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.dtu.dk/english/education",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "norwegian-university-of-science-and-technology",
+    "name": "Norwegian University of Science and Technology",
+    "countryCode": "NO",
+    "city": "Trondheim",
+    "lat": 63.4195,
+    "lng": 10.4065,
+    "website": "https://www.ntnu.edu/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.ntnu.edu/studies/admissions",
+    "sourceUrl": "https://www.ntnu.edu/studies/admissions",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-tartu",
+    "name": "University of Tartu",
+    "countryCode": "EE",
+    "city": "Tartu",
+    "lat": 58.3806,
+    "lng": 26.722,
+    "website": "https://ut.ee/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://ut.ee/en/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-malta",
+    "name": "University of Malta",
+    "countryCode": "MT",
+    "city": "Msida",
+    "lat": 35.9022,
+    "lng": 14.4842,
+    "website": "https://www.um.edu.mt/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://www.um.edu.mt/study/admissionsadvice/",
+    "sourceUrl": "https://www.um.edu.mt/study/admissionsadvice/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "czech-technical-university-in-prague",
+    "name": "Czech Technical University in Prague",
+    "countryCode": "CZ",
+    "city": "Prague",
+    "lat": 50.104,
+    "lng": 14.39,
+    "website": "https://www.cvut.cz/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.cvut.cz/en",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "budapest-university-of-technology-and-economics",
+    "name": "Budapest University of Technology and Economics",
+    "countryCode": "HU",
+    "city": "Budapest",
+    "lat": 47.4813,
+    "lng": 19.0562,
+    "website": "https://www.bme.hu/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.bme.hu/en",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-toronto",
+    "name": "University of Toronto",
+    "countryCode": "CA",
+    "city": "Toronto",
+    "lat": 43.6629,
+    "lng": -79.3957,
+    "website": "https://www.utoronto.ca/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://future.utoronto.ca/applying",
+    "sourceUrl": "https://future.utoronto.ca/applying",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-british-columbia",
+    "name": "University of British Columbia",
+    "countryCode": "CA",
+    "city": "Vancouver",
+    "lat": 49.2606,
+    "lng": -123.246,
+    "website": "https://www.ubc.ca/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://you.ubc.ca/applying-ubc/",
+    "sourceUrl": "https://you.ubc.ca/applying-ubc/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-melbourne",
+    "name": "University of Melbourne",
+    "countryCode": "AU",
+    "city": "Melbourne",
+    "lat": -37.7964,
+    "lng": 144.9612,
+    "website": "https://www.unimelb.edu.au/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": "https://study.unimelb.edu.au/how-to-apply",
+    "sourceUrl": "https://study.unimelb.edu.au/how-to-apply",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "national-university-of-singapore",
+    "name": "National University of Singapore",
+    "countryCode": "SG",
+    "city": "Singapore",
+    "lat": 1.2966,
+    "lng": 103.7764,
+    "website": "https://www.nus.edu.sg/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": null,
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "istanbul-technical-university",
+    "name": "Istanbul Technical University",
+    "countryCode": "TR",
+    "city": "Istanbul",
+    "lat": 41.1055,
+    "lng": 29.0258,
+    "website": "https://www.itu.edu.tr/en",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.itu.edu.tr/en",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-tokyo",
+    "name": "University of Tokyo",
+    "countryCode": "JP",
+    "city": "Tokyo",
+    "lat": 35.7126,
+    "lng": 139.762,
+    "website": "https://www.u-tokyo.ac.jp/en/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.u-tokyo.ac.jp/en/index.html",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  },
+  {
+    "id": "university-of-cape-town",
+    "name": "University of Cape Town",
+    "countryCode": "ZA",
+    "city": "Cape Town",
+    "lat": -33.9577,
+    "lng": 18.4613,
+    "website": "https://www.uct.ac.za/",
+    "programs": [
+      {
+        "level": "BS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      },
+      {
+        "level": "MS",
+        "minCgpa4": null,
+        "minPercent": null,
+        "note": "Minimum not verified. Check the official admissions page."
+      }
+    ],
+    "applyUrl": null,
+    "sourceUrl": "https://www.uct.ac.za/",
+    "lastChecked": "2026-12-26",
+    "verified": false
+  }
+]
