@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import universitiesJson from './data/universities.json'
 import { About } from './components/About/About'
 import { Filters } from './components/Filters/Filters'
@@ -7,6 +7,7 @@ import { AppShell } from './components/Layout/AppShell'
 import { ResultsPanel } from './components/ResultsPanel/ResultsPanel'
 import { useDirectory } from './lib/directory'
 import { countryById, countryCodesIn } from './lib/geo'
+import { showIntroOnLoad } from './lib/intro'
 import {
   buildListings,
   centerOf,
@@ -33,6 +34,15 @@ export default function App() {
   const sheetOpen = useFilters((s) => s.sheetOpen)
   const { selectCountry, setSheetOpen } = useFilters.getState()
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
+  const [intro, setIntro] = useState(() => {
+    const landing = useFilters.getState()
+    return showIntroOnLoad({
+      continent: landing.continent,
+      country: landing.selectedCountry,
+      city: landing.city,
+      query: landing.query,
+    })
+  })
 
   const directory = useDirectory()
   const listings = useMemo(
@@ -75,10 +85,10 @@ export default function App() {
   }, [markerSource, selectedUniversity, listings, scope, selectedCode, city, query])
 
   // Centre the globe in the area beside the sidebar (desktop) or between the bars (mobile).
-  const viewOffset = useMemo(
-    () => (isDesktop ? { x: (392 + 32) / 2, y: 30 } : { x: 0, y: 40 }),
-    [isDesktop],
-  )
+  const viewOffset = useMemo(() => {
+    if (intro) return { x: 0, y: 0 }
+    return isDesktop ? { x: (392 + 32) / 2, y: 30 } : { x: 0, y: 40 }
+  }, [intro, isDesktop])
   const insets = useMemo(
     () =>
       isDesktop
@@ -97,6 +107,7 @@ export default function App() {
 
   return (
     <AppShell
+      intro={intro}
       sheetOpen={sheetOpen}
       onSheetOpenChange={setSheetOpen}
       resultsTitle={
@@ -137,6 +148,10 @@ export default function App() {
           viewOffset={viewOffset}
           insets={insets}
           onSelectCountry={selectCountry}
+          intro={intro}
+          onLeaveIntro={() => setIntro(false)}
+          universityTotal={listings.length}
+          totalReady={directory.status !== 'loading'}
         />
       }
     />

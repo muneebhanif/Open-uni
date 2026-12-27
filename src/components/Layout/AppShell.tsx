@@ -12,6 +12,8 @@ type AppShellProps = {
   stats?: ReactNode
   sheetOpen?: boolean
   onSheetOpenChange?: (open: boolean) => void
+  /** Hides the panels during the opening greeting. */
+  intro?: boolean
 }
 
 /**
@@ -26,6 +28,7 @@ export function AppShell({
   stats,
   sheetOpen,
   onSheetOpenChange,
+  intro = false,
 }: AppShellProps) {
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
   const [localOpen, setLocalOpen] = useState(false)
@@ -42,7 +45,7 @@ export function AppShell({
         Skip to results
       </a>
 
-      <div className={styles.overlay}>
+      <div className={styles.overlay} data-hidden={intro ? 'true' : 'false'} inert={intro ? true : undefined}>
         <Header stats={stats} />
 
         {isDesktop ? (

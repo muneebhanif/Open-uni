@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   BufferAttribute,
   BufferGeometry,
@@ -19,6 +19,7 @@ import { getHardwareProfile } from '../../lib/hardware'
 import { REDUCED_MOTION_QUERY, useMediaQuery } from '../../lib/useMediaQuery'
 import { useFilters } from '../../store/useFilters'
 import { buildCountrySurface, type CountrySurface } from './countrySurface'
+import { Intro } from './Intro'
 import { LabelLayer, type LabelCandidate } from './labelLayer'
 import { LandLabelLayer, type LandCity } from './landLabelLayer'
 import { MarkerLayer } from './markerLayer'
@@ -52,7 +53,17 @@ type GlobeProps = {
   /** Screen area covered by floating panels, kept free of labels. */
   insets: { top: number; left: number; right: number; bottom: number }
   onSelectCountry: (id: string | null) => void
+  /** Slow full-world spin and greeting. A click leaves it for the continent view. */
+  intro?: boolean
+  onLeaveIntro?: () => void
+  /** Universities named in the greeting. */
+  universityTotal?: number
+  totalReady?: boolean
 }
+
+/** Whole-world view for the opening spin. Farther out so the sphere, the caption, and the button each have room. */
+const INTRO_VIEW: View = { lat: 8, lng: 20, altitude: 3.15 }
+const INTRO_SPIN = 0.6
 
 const GLOBE_RADIUS = 100
 const MARKER_ALTITUDE = 0.0095
@@ -114,6 +125,15 @@ function markerSize(altitude: number): number {
   return Math.min(9, Math.max(2.5, 2.5 + (1.6 - altitude) * 4))
 }
 
+/** Screen radius of the globe disc, in CSS pixels, for the greeting mask. */
+function globeDiscRadius(distance: number, fovDeg: number, height: number): number {
+  if (distance <= GLOBE_RADIUS + 1) return height
+  const sin = GLOBE_RADIUS / distance
+  const tanLimb = sin / Math.sqrt(1 - sin * sin)
+  const tanHalf = Math.tan(((fovDeg * Math.PI) / 180) / 2)
+  return (tanLimb / tanHalf) * (height / 2)
+}
+
 export default function Globe({
   continent,
   markers,
@@ -127,6 +147,10 @@ export default function Globe({
   viewOffset,
   insets,
   onSelectCountry,
+  intro = false,
+  onLeaveIntro,
+  universityTotal = 0,
+  totalReady = false,
 }: GlobeProps) {
   const globeRef = useRef<GlobeMethods | undefined>(undefined)
   const frameRef = useRef<HTMLDivElement>(null)
@@ -176,6 +200,8 @@ export default function Globe({
     pointer: null as { x: number; y: number } | null,
     pickQueued: false,
     down: null as { x: number; y: number; t: number } | null,
+    intro: false,
+    introHole: 0,
   })
 
   const globeMaterial = useMemo(() => new MeshPhongMaterial({ color: COLORS.ocean, shininess: 6 }), [])
@@ -245,8 +271,16 @@ export default function Globe({
 
     // Labels are hidden while dragging and refreshed at most ~20 times a second while
     // the camera coasts. Laying them out on every frame is what makes a spin feel heavy.
+    if (state.intro && frameRef.current) {
+      const hole = Math.round(globeDiscRadius(camera.position.length(), camera.fov, height))
+      if (hole !== state.introHole && hole > 0) {
+        state.introHole = hole
+        frameRef.current.style.setProperty('--intro-hole', `${hole}px`)
+      }
+    }
+
     const labelsRoot = labelsRef.current
-    const showLabels = !state.dragging
+    const showLabels = !state.dragging && !state.intro
     if (labelsRoot) labelsRoot.style.visibility = showLabels ? '' : 'hidden'
     if (state.landLabels) state.landLabels.object.visible = showLabels
     const now = performance.now()
@@ -360,7 +394,8 @@ export default function Globe({
       if (!s.awake) return
       syncRef.current()
       const now = performance.now()
-      if (!s.dragging && now > s.sleepAt && now > s.flyUntil + 150) {
+      // The greeting keeps turning until the click. A normal view sleeps once it is still.
+      if (!s.intro && !s.dragging && now > s.sleepAt && now > s.flyUntil + 150) {
         s.awake = false
         const g = globeRef.current
         if (g) {
@@ -618,7 +653,9 @@ export default function Globe({
     if (!ready || !layer || markers.length === 0) return
     const hidden = { color: COLORS.ink, alpha: 0, scale: 0 }
     const visible = markerVisible.current
-    if (resultIds === null) {
+    if (intro) {
+      layer.setStyles(() => hidden)
+    } else if (resultIds === null) {
       layer.setStyles((i) =>
         visible[i] === false || (scopeCodes && !scopeCodes.has(markers[i].countryCode))
           ? hidden
@@ -636,7 +673,7 @@ export default function Globe({
       )
     }
     wake(300)
-  }, [ready, markers, resultIds, scopeCodes, locator, selectedCountry, wake])
+  }, [ready, markers, resultIds, scopeCodes, locator, selectedCountry, intro, wake])
 
   /** Draws the hovered and selected markers on top, larger and in marigold. */
   const updateFocusLayer = useCallback(() => {
@@ -746,7 +783,7 @@ export default function Globe({
     const rect = event.currentTarget.getBoundingClientRect()
     const state = live.current
     state.pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top }
-    if (state.dragging || event.buttons !== 0) {
+    if (state.dragging || event.buttons !== 0 || state.intro) {
       if (tooltipRef.current) tooltipRef.current.dataset.visible = 'false'
       return
     }
@@ -782,8 +819,14 @@ export default function Globe({
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
     live.current.down = { x, y, t: performance.now() }
-    // Touch has no hover, so pick right away.
-    if (event.pointerType !== 'mouse') pickAt(x, y)
+    // Touch has no hover, so pick right away. The greeting has no country to pick.
+    if (event.pointerType !== 'mouse' && !live.current.intro) pickAt(x, y)
+  }
+
+  const leaveIntro = () => {
+    if (!live.current.intro) return
+    live.current.intro = false
+    onLeaveIntro?.()
   }
 
   const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -794,7 +837,12 @@ export default function Globe({
     const rect = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
-    if (Math.hypot(x - down.x, y - down.y) > 6 || performance.now() - down.t > 600) return
+    const clicked = Math.hypot(x - down.x, y - down.y) <= 6 && performance.now() - down.t <= 600
+    if (state.intro) {
+      if (clicked) leaveIntro()
+      return
+    }
+    if (!clicked) return
     pickAt(x, y)
     if (tooltipRef.current) tooltipRef.current.dataset.visible = 'false'
     if (state.hoverIndex >= 0) {
@@ -866,10 +914,40 @@ export default function Globe({
     [reducedMotion, wake],
   )
 
+  // Opening spin. The continent flight below waits until the greeting is dismissed.
+  const introWas = useRef(intro)
+  useLayoutEffect(() => {
+    const globe = globeRef.current
+    const state = live.current
+    state.intro = intro
+    if (!ready || !globe) return
+    const controls = globe.controls()
+    if (!intro) {
+      controls.autoRotate = false
+      return
+    }
+    controls.autoRotate = false
+    controls.autoRotateSpeed = INTRO_SPIN
+    state.layer?.setStyles(() => ({ color: COLORS.ink, alpha: 0, scale: 0 }))
+    fly(INTRO_VIEW, reducedMotion ? 0 : 1100)
+    const delay = reducedMotion ? 0 : 1150
+    const timer = window.setTimeout(() => {
+      const current = globeRef.current
+      if (!current || !live.current.intro) return
+      const spinning = current.controls()
+      spinning.autoRotate = !reducedMotion
+      spinning.autoRotateSpeed = INTRO_SPIN
+      wake(60_000)
+    }, delay)
+    return () => window.clearTimeout(timer)
+  }, [intro, ready, reducedMotion, fly, wake])
+
   useEffect(() => {
-    if (!ready || selectedCountry) return
-    fly(CONTINENT_VIEW[continent], 1000)
-  }, [continent, selectedCountry, ready, fly])
+    const wasIntro = introWas.current
+    introWas.current = intro
+    if (!ready || selectedCountry || intro) return
+    fly(CONTINENT_VIEW[continent], wasIntro ? 1500 : 1000)
+  }, [continent, selectedCountry, ready, fly, intro])
 
   // When a city is chosen its own flight wins; globe.gl runs camera tweens in parallel.
   const hasFocus = focus !== null
@@ -905,10 +983,12 @@ export default function Globe({
 
   /* ---------- Countries ---------- */
 
-  const visible = useMemo(
-    () => (features ?? []).filter((f) => continent === 'All' || f.properties.CONTINENT === continent),
-    [features, continent],
-  )
+  const visible = useMemo(() => {
+    const all = features ?? []
+    // The greeting shows every continent. After it, the map returns to the chosen one.
+    if (intro) return all
+    return all.filter((f) => continent === 'All' || f.properties.CONTINENT === continent)
+  }, [features, continent, intro])
 
   const countryColor = useCallback(
     (id: string) => {
@@ -923,13 +1003,14 @@ export default function Globe({
     countryColorRef.current = countryColor
   }, [countryColor])
 
-  // Rebuild only when the continent changes. Highlight colours are written into the
-  // existing buffer so selecting a country does not tessellate the coast again.
+  // Rebuild when the greeting ends or the continent changes. Highlight colours are written
+  // into the existing buffer so selecting a country does not tessellate the coast again.
   useEffect(() => {
     const globe = globeRef.current
     const state = live.current
     if (!ready || !globe) return
-    const surface = buildCountrySurface(visible, POLYGON_CURVE)
+    // The full world is drawn a little coarser. The globe is small during the spin, and this keeps that first build short.
+    const surface = buildCountrySurface(visible, intro ? 4 : POLYGON_CURVE)
     surface.paint((id) => countryColorRef.current(id))
     globe.scene().add(surface.land, surface.strokes)
     state.surface = surface
@@ -939,7 +1020,7 @@ export default function Globe({
       surface.dispose()
       if (state.surface === surface) state.surface = null
     }
-  }, [ready, visible, wake])
+  }, [ready, visible, intro, wake])
 
   useEffect(() => {
     const surface = live.current.surface
@@ -964,13 +1045,21 @@ export default function Globe({
       ref={frameRef}
       className={styles.frame}
       data-cursor="grab"
+      data-intro={intro ? 'true' : 'false'}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onWheel={() => wake(600)}
     >
-      {features === null && <div className={styles.loading}>Loading map…</div>}
+      {intro && (
+        <Intro
+          total={universityTotal}
+          totalReady={totalReady}
+          onEnter={leaveIntro}
+        />
+      )}
+      {features === null && !intro && <div className={styles.loading}>Loading map…</div>}
       {size.width > 0 && features !== null && (
         <GlobeGl
           ref={globeRef}
@@ -1063,7 +1152,7 @@ export default function Globe({
         )}
       </div>
 
-      <div className={styles.controls} role="group" aria-label="Map controls">
+      {!intro && <div className={styles.controls} role="group" aria-label="Map controls">
         <button type="button" className={styles.control} aria-label="Zoom in" onClick={() => zoom(0.6)}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -1081,9 +1170,9 @@ export default function Globe({
             <circle cx="8" cy="8" r="1.6" fill="currentColor" />
           </svg>
         </button>
-      </div>
+      </div>}
 
-      <ul className={styles.legend} aria-label="Map key">
+      {!intro && <ul className={styles.legend} aria-label="Map key">
         <li>
           <span className={styles.dot} aria-hidden="true" />
           University
@@ -1098,7 +1187,7 @@ export default function Globe({
             Has results
           </li>
         )}
-      </ul>
+      </ul>}
     </div>
   )
 }

@@ -18,6 +18,14 @@
   gap: var(--panel-gap);
   padding: var(--panel-gap);
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 700ms var(--ease-out), visibility 0s;
+}
+
+.overlay[data-hidden='true'] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms var(--ease-out), visibility 0s 700ms;
 }
 
 .overlay > * {

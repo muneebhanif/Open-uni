@@ -1,6 +1,7 @@
 .frame {
   position: absolute;
   inset: 0;
+  --intro-hole: 32vh;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -16,6 +17,15 @@
 
 .frame[data-cursor='pointer'] {
   cursor: pointer;
+}
+
+.frame[data-intro='true'],
+.frame[data-intro='true']:active {
+  cursor: pointer;
+}
+
+.frame[data-intro='true'] .labels {
+  visibility: hidden;
 }
 
 .loading,
